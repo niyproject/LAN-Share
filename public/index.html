@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bung Transfer Pro - High Depth UI</title>
+    <link rel="icon" href="img/icon.png" type="image/png">
+    <link rel="stylesheet" href="css/style.css">
+<!--    <style>
+        /* --- 1. FONT POPPINS & ICONS --- */
+        @font-face { font-family: 'Poppins'; src: url('font/poppins-v24-latin-regular.woff2') format('woff2'); font-weight: 400; }
+        @font-face { font-family: 'Poppins'; src: url('font/poppins-v24-latin-700.woff2') format('woff2'); font-weight: 700; }
+        @font-face { font-family: 'Font Awesome 6 Free'; font-weight: 900; src: url('webfont/fa-solid-900.woff2') format('woff2'); }
+        
+        .fa, .fas, .fa-solid { font-family: 'Font Awesome 6 Free' !important; font-weight: 900 !important; display: inline-block; font-style: normal; line-height: 1; }
+        .fa-right-from-bracket::before { content: "\f2f5"; }
+        .fa-xmark::before { content: "\f00d"; }
+        .fa-circle-check::before { content: "\f058"; }
+        .fa-laptop::before { content: "\f109"; }
+        .fa-mobile-screen::before { content: "\f3cf"; }
+        .fa-check::before { content: "\f00c"; }
+
+        /* --- 2. CSS STYLING --- */
+        :root { 
+            --primary-dark: #263346; 
+            --panel-white: #ffffff; 
+            --success-green: #2d6a31; 
+            --cancel-red: #ef4444; 
+            --grey-text: #888888; 
+            --item-bg: #f1f5f9;
+            --item-selected: #cbd5e1;
+        }
+
+        * { font-family: 'Poppins', sans-serif; box-sizing: border-box; outline: none; }
+
+        body { 
+            margin: 0; padding: 0; background-color: var(--primary-dark);
+            display: flex; justify-content: center; align-items: center; min-height: 100vh; color: white;
+            overflow: hidden; 
+        }
+
+        #particleCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+
+        .container { width: 90%; max-width: 400px; text-align: center; position: relative; z-index: 1; }
+        .hidden { display: none !important; }
+
+        /* Card & Panel Shadows */
+        .top-bar { 
+            background: var(--panel-white); border-radius: 25px; padding: 12px 20px; 
+            display: flex; align-items: center; justify-content: space-between; color: black;
+            margin-bottom: 30px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5), 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .user-meta { display: flex; align-items: center; gap: 15px; font-size: 1.4rem; font-weight: 700; }
+        .foto-profil { background: #f1f5f9; color: var(--primary-dark); width: 45px; height: 45px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+
+        .white-panel { 
+            background: var(--panel-white); border-radius: 40px; color: black; padding: 50px 20px; 
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Interactive Items */
+        .user-item { 
+            background: var(--item-bg); border-radius: 20px; padding: 15px; margin-bottom: 15px; 
+            display: flex; align-items: center; gap: 12px; cursor: pointer; 
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .user-item:hover { transform: translateY(-3px); box-shadow: 0 8px 15px rgba(0,0,0,0.15); }
+        .user-item.selected { background: var(--item-selected); box-shadow: inset 0 2px 5px rgba(0,0,0,0.1); }
+
+        /* Buttons */
+        .btn-submit, .btn-send-now { 
+            width: 100%; border: none; font-weight: 700; cursor: pointer; transition: all 0.2s ease;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+        .btn-submit:hover, .btn-send-now:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+        .btn-submit { background: #000; color: #fff; border-radius: 50px; padding: 14px 50px; font-size: 1.3rem; margin-top: 10px; }
+        .btn-send-now { background: #555; color: white; border-radius: 40px; padding: 18px; font-size: 1.5rem; margin-top: 15px; }
+
+        /* Progress Circle */
+        .progress-svg { width: 220px; height: 220px; transform: rotate(-90deg); }
+        .progress-bar { fill: none; stroke: var(--success-green); stroke-width: 14; stroke-linecap: round; stroke-dasharray: 565.48; stroke-dashoffset: 565.48; transition: 0.2s; }
+        
+        /* REVISI: EXIT LINK STYLING */
+        .exit-link { 
+            display: block; 
+            color: white; 
+            text-decoration: underline; 
+            font-size: 1.3rem; 
+            margin-top: 30px; 
+            cursor: pointer; 
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .exit-link:hover { 
+            color: var(--cancel-red); 
+            text-decoration: none; 
+        }
+
+        .success-icon-large { font-size: 8rem; color: var(--success-green); display: block; margin-bottom: 20px; }
+        .drop-zone { border: 2px dashed #ddd; border-radius: 30px; padding: 70px 20px; color: var(--grey-text); cursor: pointer; line-height: 1.6; }
+        .custom-check-box { margin-left: auto; width: 28px; height: 28px; border-radius: 8px; background: #fff; border: 2px solid #cbd5e1; display: flex; align-items: center; justify-content: center; color: transparent; }
+        .user-item.selected .custom-check-box { background: #000; border-color: #000; color: #fff; }
+    </style> -->
+</head>
+<body>
+
+    <canvas id="particleCanvas"></canvas>
+
+    <div class="container">
+        <div id="screen-login">
+            <div style="font-size: 2.2rem; font-weight: 700; margin-bottom: 30px;">What's your name.?</div>
+            <form onsubmit="event.preventDefault(); join();">
+                <input type="text" id="usernameInput" style="width: 100%; border-radius: 50px; border: none; padding: 18px 25px; margin-bottom: 25px; box-sizing: border-box; color: black;" placeholder="Fill in here.." autocomplete="off">
+                <button type="submit" class="btn-submit">Submit</button>
+            </form>
+        </div>
+
+        <div id="screen-main" class="hidden">
+            <div class="top-bar">
+                <div class="user-meta"><div id="myIcon" class="foto-profil"></div><span id="myName"></span></div>
+                <i class="fa fa-right-from-bracket" style="color:var(--cancel-red); font-size: 1.5rem; cursor:pointer;" onclick="logout()"></i>
+            </div>
+            <div class="white-panel drop-zone" id="drop-zone">select files or<br>drag & drop files here</div>
+            <input type="file" id="fileInput" class="hidden" multiple>
+        </div>
+
+        <div id="screen-receiver" class="hidden">
+            <div class="top-bar">
+                <div class="user-meta"><div id="receiverTopIcon" class="foto-profil"></div><span class="user-name-label"></span></div>
+                <i class="fa fa-right-from-bracket" style="color:var(--cancel-red); font-size: 1.5rem;"></i>
+            </div>
+            <div class="white-panel">
+                <p style="text-align:left; font-weight:700; margin-left: 5px;">Send to</p>
+                <div id="user-list"></div>
+                <button onclick="startMultiTransfer()" class="btn-send-now">Send now</button>
+            </div>
+            <a class="exit-link" onclick="location.reload()">Exit</a>
+        </div>
+
+        <div id="screen-process" class="hidden">
+            <div class="top-bar" style="justify-content: center; position: relative;">
+                <span id="processTitle" style="font-size: 1.4rem; font-weight: 700;">On process</span>
+                <i class="fa fa-xmark" style="position: absolute; right: 20px; color:var(--cancel-red); font-size: 1.6rem; cursor:pointer;" onclick="location.reload()"></i>
+            </div>
+            <div class="white-panel" style="padding: 60px 20px;">
+                <div style="position: relative; display: inline-block;">
+                    <svg class="progress-svg"><circle cx="110" cy="110" r="90" fill="none" stroke="#f1f5f9" stroke-width="14"></circle><circle id="circleBar" class="progress-bar" cx="110" cy="110" r="90"></circle></svg>
+                    <div id="progressPercent" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 3.5rem; font-weight: 700; color: #000;">0%</div>
+                </div>
+                <p id="currentFileName" style="color: var(--grey-text); margin-top: 30px; font-weight: 500;">Wait a moment</p>
+            </div>
+        </div>
+
+        <div id="screen-success" class="hidden">
+            <div class="top-bar"><div class="user-meta"><div id="successTopIcon" class="foto-profil"></div><span class="user-name-label"></span></div></div>
+            <div class="white-panel" style="padding: 60px 20px;">
+                <i class="fa fa-circle-check success-icon-large"></i>
+                <p style="color: var(--grey-text); font-weight: 500; font-size: 1.1rem;" id="successText"></p>
+            </div>
+            <a class="exit-link" onclick="location.reload()">Exit</a>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/simplepeer.min.js"></script>
+<!--    <script src="https://cdnjs.cloudflare.com/ajax/libs/simple-peer/9.11.1/simplepeer.min.js"></script> -->
+
+   <!-- <script>
+        /* --- 1. BACKGROUND PARTICLES --- */
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; particles = []; initParticles(); }
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width; this.y = Math.random() * canvas.height;
+                this.speedX = (Math.random() - 0.5) * 0.6; this.speedY = (Math.random() - 0.5) * 0.6;
+                this.size = Math.random() * 1.5 + 0.5;
+            }
+            update() { this.x += this.speedX; this.y += this.speedY; if (this.x > canvas.width || this.x < 0) this.speedX = -this.speedX; if (this.y > canvas.height || this.y < 0) this.speedY = -this.speedY; }
+            draw() { ctx.fillStyle = 'rgba(255, 255, 255, 0.6)'; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill(); }
+        }
+        function initParticles() { for (let i = 0; i < (window.innerWidth > 768 ? 120 : 60); i++) particles.push(new Particle()); }
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, i) => {
+                p.update(); p.draw();
+                for (let j = i; j < particles.length; j++) {
+                    const dx = p.x - particles[j].x, dy = p.y - particles[j].y, dist = Math.sqrt(dx*dx + dy*dy);
+                    if (dist < (window.innerWidth > 768 ? 130 : 90)) {
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${(1 - dist/130) * 0.25})`; ctx.lineWidth = 0.5;
+                        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(particles[j].x, particles[j].y); ctx.stroke();
+                    }
+                }
+            });
+            requestAnimationFrame(animate);
+        }
+        window.addEventListener('resize', resizeCanvas); resizeCanvas(); animate();
+
+        /* --- 2. P2P LOGIC --- */
+        const socket = io();
+        let selectedIds = new Set(), activePeers = {};
+
+        function getDeviceType() { return /Mobile|Android|iPhone/i.test(navigator.userAgent) ? "mobile" : "desktop"; }
+        function getIconHTML(type) { return `<i class="fa ${type === 'mobile' ? 'fa-mobile-screen' : 'fa-laptop'}"></i>`; }
+        function showScreen(id) { document.querySelectorAll('.container > div').forEach(div => div.classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); }
+
+        function join() {
+            const name = document.getElementById('usernameInput').value;
+            if(!name) return;
+            const device = getDeviceType();
+            localStorage.setItem('bung_name', name);
+            document.getElementById('myName').innerText = name;
+            document.querySelectorAll('.user-name-label').forEach(el => el.innerText = name);
+            const icon = getIconHTML(device);
+            document.getElementById('myIcon').innerHTML = icon; document.getElementById('receiverTopIcon').innerHTML = icon; document.getElementById('successTopIcon').innerHTML = icon;
+            socket.emit('join-network', { username: name, deviceType: device });
+            showScreen('screen-main');
+        }
+
+        window.onload = () => { if(localStorage.getItem('bung_name')) { document.getElementById('usernameInput').value = localStorage.getItem('bung_name'); join(); } };
+        function logout() { localStorage.removeItem('bung_name'); location.reload(); }
+
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('fileInput');
+        dropZone.onclick = () => fileInput.click();
+        ['dragover', 'dragleave', 'drop'].forEach(evt => dropZone.addEventListener(evt, e => { e.preventDefault(); e.stopPropagation(); }));
+        dropZone.addEventListener('drop', e => { if (e.dataTransfer.files.length) { fileInput.files = e.dataTransfer.files; showScreen('screen-receiver'); } });
+        fileInput.onchange = () => { if(fileInput.files.length) showScreen('screen-receiver'); };
+
+        socket.on('update-user-list', users => {
+            const list = document.getElementById('user-list'); list.innerHTML = "";
+            for (let id in users) {
+                if (id !== socket.id) {
+                    const u = users[id];
+                    const div = document.createElement('div');
+                    div.className = "user-item" + (selectedIds.has(id) ? " selected" : "");
+                    div.innerHTML = `<div class="foto-profil">${getIconHTML(u.deviceType)}</div><strong>${u.username}</strong><div class="custom-check-box"><i class="fa fa-check"></i></div>`;
+                    div.onclick = () => { if (selectedIds.has(id)) { selectedIds.delete(id); div.classList.remove('selected'); } else { selectedIds.add(id); div.classList.add('selected'); } };
+                    list.appendChild(div);
+                }
+            }
+        });
+
+        function startMultiTransfer() {
+            const files = fileInput.files, targets = Array.from(selectedIds);
+            if(!targets.length || !files.length) return alert("Pilih penerima & file!");
+            showScreen('screen-process');
+            let connectedCount = 0;
+            targets.forEach(targetId => {
+                const p = new SimplePeer({ initiator: true, trickle: false });
+                activePeers[targetId] = p;
+                p.on('signal', s => socket.emit('send-signal', { userToSignal: targetId, callerID: socket.id, signal: s }));
+                p.on('connect', () => { connectedCount++; if(connectedCount === targets.length) broadcastFiles(Array.from(files), 0); });
+            });
+        }
+
+        function broadcastFiles(files, index) {
+            if (index >= files.length) { document.getElementById('successText').innerText = `Successfully sent ${files.length} file(s)`; showScreen('screen-success'); activePeers = {}; selectedIds.clear(); return; }
+            const file = files[index];
+            document.getElementById('processTitle').innerText = `Sending ${index + 1} of ${files.length}`;
+            document.getElementById('currentFileName').innerText = file.name;
+            Object.values(activePeers).forEach(p => p.send(JSON.stringify({ type: 'metadata', name: file.name, size: file.size })));
+            const chunkSize = 16384; let offset = 0;
+            const sendChunk = () => {
+                const reader = new FileReader(), slice = file.slice(offset, offset + chunkSize);
+                reader.onload = e => {
+                    Object.values(activePeers).forEach(p => p.send(e.target.result));
+                    offset += chunkSize; updateProgress((offset / file.size) * 100);
+                    if (offset < file.size) { 
+                        const first = Object.values(activePeers)[0];
+                        if (first._channel.bufferedAmount > 1000000) setTimeout(sendChunk, 50); else sendChunk();
+                    } else { setTimeout(() => broadcastFiles(files, index + 1), 500); }
+                };
+                reader.readAsArrayBuffer(slice);
+            };
+            sendChunk();
+        }
+
+        function updateProgress(p) { const circum = 2 * Math.PI * 90; document.getElementById('circleBar').style.strokeDashoffset = circum - (p / 100 * circum); document.getElementById('progressPercent').innerText = Math.round(p) + "%"; }
+
+        socket.on('user-joined', p => {
+            if(confirm(`Accept file(s) from ${p.callerName}?`)) {
+                const peer = new SimplePeer({ initiator: false, trickle: false });
+                peer.on('signal', s => socket.emit('return-signal', { signal: s, callerID: p.callerID }));
+                peer.signal(p.signal);
+                let chunks = [], size = 0, total = 0, name = ""; showScreen('screen-process');
+                peer.on('data', d => {
+                    try {
+                        const m = JSON.parse(d); if(m.type === 'metadata') { name = m.name; total = m.size; chunks = []; size = 0; document.getElementById('currentFileName').innerText = `Receiving: ${name}`; return; }
+                    } catch(e) {
+                        chunks.push(d); size += d.byteLength; updateProgress((size / total) * 100);
+                        if(size >= total) { const b = new Blob(chunks), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; a.click(); }
+                    }
+                });
+            }
+        });
+        socket.on('receiving-returned-signal', p => activePeers[p.id]?.signal(p.signal));
+    </script> -->
+    <script src="/js/script.js"></script>
+
+</body>
+</html>

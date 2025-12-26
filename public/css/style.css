@@ -1,0 +1,98 @@
+ 
+        /* --- 1. FONT POPPINS & ICONS --- */
+        @font-face { font-family: 'Poppins'; src: url('../font/poppins-v24-latin-regular.woff2') format('woff2'); font-weight: 400; }
+        @font-face { font-family: 'Poppins'; src: url('../font/poppins-v24-latin-700.woff2') format('woff2'); font-weight: 700; }
+        @font-face { font-family: 'Font Awesome 6 Free'; font-weight: 900; src: url('../webfont/fa-solid-900.woff2') format('woff2'); }
+        
+        .fa, .fas, .fa-solid { font-family: 'Font Awesome 6 Free' !important; font-weight: 900 !important; display: inline-block; font-style: normal; line-height: 1; }
+        .fa-right-from-bracket::before { content: "\f2f5"; }
+        .fa-xmark::before { content: "\f00d"; }
+        .fa-circle-check::before { content: "\f058"; }
+        .fa-laptop::before { content: "\f109"; }
+        .fa-mobile-screen::before { content: "\f3cf"; }
+        .fa-check::before { content: "\f00c"; }
+
+        /* --- 2. CSS STYLING --- */
+        :root { 
+            --primary-dark: #263346; 
+            --panel-white: #ffffff; 
+            --success-green: #2d6a31; 
+            --cancel-red: #ef4444; 
+            --grey-text: #888888; 
+            --item-bg: #f1f5f9;
+            --item-selected: #cbd5e1;
+        }
+
+        * { font-family: 'Poppins', sans-serif; box-sizing: border-box; outline: none; }
+
+        body { 
+            margin: 0; padding: 0; background-color: var(--primary-dark);
+            display: flex; justify-content: center; align-items: center; min-height: 100vh; color: white;
+            overflow: hidden; 
+        }
+
+        #particleCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+
+        .container { width: 90%; max-width: 400px; text-align: center; position: relative; z-index: 1; }
+        .hidden { display: none !important; }
+
+        /* Card & Panel Shadows */
+        .top-bar { 
+            background: var(--panel-white); border-radius: 25px; padding: 12px 20px; 
+            display: flex; align-items: center; justify-content: space-between; color: black;
+            margin-bottom: 30px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5), 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .user-meta { display: flex; align-items: center; gap: 15px; font-size: 1.4rem; font-weight: 700; }
+        .foto-profil { background: #f1f5f9; color: var(--primary-dark); width: 45px; height: 45px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+
+        .white-panel { 
+            background: var(--panel-white); border-radius: 40px; color: black; padding: 50px 20px; 
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Interactive Items */
+        .user-item { 
+            background: var(--item-bg); border-radius: 20px; padding: 15px; margin-bottom: 15px; 
+            display: flex; align-items: center; gap: 12px; cursor: pointer; 
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .user-item:hover { transform: translateY(-3px); box-shadow: 0 8px 15px rgba(0,0,0,0.15); }
+        .user-item.selected { background: var(--item-selected); box-shadow: inset 0 2px 5px rgba(0,0,0,0.1); }
+
+        /* Buttons */
+        .btn-submit, .btn-send-now { 
+            width: 100%; border: none; font-weight: 700; cursor: pointer; transition: all 0.2s ease;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+        .btn-submit:hover, .btn-send-now:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+        .btn-submit { background: #000; color: #fff; border-radius: 50px; padding: 14px 50px; font-size: 1.3rem; margin-top: 10px; }
+        .btn-send-now { background: #555; color: white; border-radius: 40px; padding: 18px; font-size: 1.5rem; margin-top: 15px; }
+
+        /* Progress Circle */
+        .progress-svg { width: 220px; height: 220px; transform: rotate(-90deg); }
+        .progress-bar { fill: none; stroke: var(--success-green); stroke-width: 14; stroke-linecap: round; stroke-dasharray: 565.48; stroke-dashoffset: 565.48; transition: 0.2s; }
+        
+        /* REVISI: EXIT LINK STYLING */
+        .exit-link { 
+            display: block; 
+            color: white; 
+            text-decoration: underline; 
+            font-size: 1.3rem; 
+            margin-top: 30px; 
+            cursor: pointer; 
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .exit-link:hover { 
+            color: var(--cancel-red); 
+            text-decoration: none; 
+        }
+
+        .success-icon-large { font-size: 8rem; color: var(--success-green); display: block; margin-bottom: 20px; }
+        .drop-zone { border: 2px dashed #ddd; border-radius: 30px; padding: 70px 20px; color: var(--grey-text); cursor: pointer; line-height: 1.6; }
+        .custom-check-box { margin-left: auto; width: 28px; height: 28px; border-radius: 8px; background: #fff; border: 2px solid #cbd5e1; display: flex; align-items: center; justify-content: center; color: transparent; }
+        .user-item.selected .custom-check-box { background: #000; border-color: #000; color: #fff; }
+    
